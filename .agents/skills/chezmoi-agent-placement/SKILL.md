@@ -22,11 +22,12 @@ Do not use file length alone to decide that a rule is redundant.
 ## Place each rule at its owner
 
 - Put rules intended for both Codex and Claude in `.chezmoitemplates/agents/AGENTS.md`.
-  Check its `dot_codex/AGENTS.md.tmpl` and `dot_claude/CLAUDE.md.tmpl` wrappers.
+  Check its `dot_codex/AGENTS.md.tmpl` and `dot_claude/AGENTS.md.tmpl` wrappers.
+  Do not add a `CLAUDE.md` wrapper or rules under `dot_claude/rules/`.
 - Keep instructions only for this dotfiles checkout in root `AGENTS.md`.
   Chezmoi ignores that file; it is not a deployed home file.
 - Put agent routing and delegation lifecycle in `.chezmoitemplates/agents/skills/orchestrate/SKILL.md`.
-  Check the Codex wrapper and every Claude command that can invoke the same procedure.
+  Check the `skills/orchestrate/SKILL.md.tmpl` wrappers under both `dot_codex/` and `dot_claude/`, and Claude commands that refer to it.
 - Put a subagent's role, write boundary, pre-check, and reporting contract in `.chezmoitemplates/agents/agents/<role>.md`.
   Check the relevant Codex and Claude agent wrappers.
 - Put a reusable procedure for multiple repositories in an existing suitable `plugin-agent-toolbox` skill.
