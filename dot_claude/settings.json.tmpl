@@ -5,44 +5,67 @@
     "AWS_PROFILE": {{ .claude_aws_profile | quote }},
     "AWS_REGION": "us-east-1",
     "ANTHROPIC_MODEL": {{ .claude_model | quote }},
-    "ANTHROPIC_SMALL_FAST_MODEL": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "ANTHROPIC_SMALL_FAST_MODEL": "us.anthropic.claude-haiku-4-5-20251001-v1:0"
   {{ end }}
-    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "500000",
-    "MAX_THINKING_TOKENS": "10240"
   },
   "permissions": {
     "allow": [
       "Bash(cd:*)",
       "Bash(uv run pytest:*)",
-      "Bash(uv run task lint)",
-      "Bash(uv run task format)",
-      "Bash(uv run task type-check)",
-      "Bash(uv run task test)",
-      "Bash(uv run make lint)",
-      "Bash(uv run make format)",
-      "Bash(uv run make type-check)",
-      "Bash(uv run make test)",
-      "Bash(terraform plan)",
-      "Bash(terraform validate)",
+      "Bash(uv run task:*)",
+      "Bash(uv run make:*)",
+      "Bash(uv run:*)",
+      "Bash(terraform init:*)",
+      "Bash(terraform plan:*)",
+      "Bash(terraform validate:*)",
+      "Bash(tflint:*)",
       "Bash(gh pr view:*)",
       "Bash(gh pr diff:*)",
+      "Bash(gh api:*)",
+      "Bash(gh run view:*)",
+      "Bash(docker run:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker stop:*)",
+      "Bash(mise run:*)",
+      "Bash(orca:*)",
+      "Bash(orca-ide:*)",
       "Read(.env.template)",
       "Read(~/.zshrc)"
     ],
     "deny": [
       "Bash(git checkout:*)",
-      "Bash(git push -f)",
+      "Bash(git push -f:*)",
       "Bash(git push --force)",
       "Bash(git push --force:*)",
-      "Bash(git stash)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git stash:*)",
       "Bash(git rebase:*)",
       "Bash(git reset:*)",
+      "Bash(git restore:*)",
+      "Bash(git clean:*)",
+      "Bash(git cherry-pick:*)",
+      "Bash(git revert:*)",
+      "Bash(git commit --amend:*)",
+      "Bash(git branch -D:*)",
+      "Bash(git am:*)",
+      "Bash(git apply:*)",
       "Bash(git -C:*)",
+      "Bash(gh secret:*)",
       "Bash(sudo rm:*)",
       "Bash(rmdir:*)",
       "Bash(xargs rm:*)",
       "Bash(sudo:*)",
       "Bash(chmod 777:*)",
+      "Bash(mise exec:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(ruby:*)",
+      "Bash(perl:*)",
+      "Bash(patch:*)",
+      "Bash(apply_patch:*)",
+      "Bash(sed:*)",
+      "Bash(zsh:*)",
+      "Bash(bash:*)",
       "Bash(python -m:*)",
       "Bash(python3 -m:*)",
       "Bash(python -c:*)",
@@ -53,9 +76,12 @@
       "Bash(uv run python -m:*)",
       "Bash(uv run ruff check:*)",
       "Bash(uv run ruff format:*)",
-      "Bash(uvx:*)",
+      "Bash(terraform init -backend=false:*)",
+      "Bash(terraform init -input=false:*)",
+      "Bash(terraform plan -input=false:*)",
+      "Bash(terraform plan -backend=false:*)",
       "Bash(terraform apply:*)",
-      "Bash(terraform destroy)",
+      "Bash(terraform destroy:*)",
       "Bash(terraform -chdir:*)",
       "Read(.env)",
       "Read(.env.local)",
@@ -64,10 +90,13 @@
       "Read(*.pem)"
     ],
     "ask": [
+      "Bash(git commit:*)",
       "Bash(git push)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(uvx:*)",
+      "Bash(terraform plan)"
     ],
-    "defaultMode": "default"
+    "defaultMode": "auto"
   },
 {{ if eq .claude_mode "bedrock" }}
   "awsAuthRefresh": "aws sso login --sso-session {{ .SSO_SESSION_NAME }}",
@@ -96,6 +125,19 @@
     }
   },
   "language": "Japanese",
-  "effortLevel": "high",
-  "hooks": {}
+  "spinnerTipsEnabled": false,
+  "effortLevel": "medium",
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false,
+  "autoUpdatesChannel": "stable",
+  "editorMode": "normal",
+  "preferredNotifChannel": "auto",
+  "autoCompactEnabled": true,
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-or-agents-md"
+      }
+    }
+  }
 }
