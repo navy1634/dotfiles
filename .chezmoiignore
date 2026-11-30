@@ -9,7 +9,6 @@ cspell.json
 Brewfile
 AGENTS.md
 .agents/**
-.claude/**
 
 # --- Windows ---
 {{ if eq .chezmoi.os "windows" }}
